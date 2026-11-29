@@ -1,0 +1,10 @@
+{
+  "name": "BILLORA AI — Universal Business Billing",
+  "short_name": "BILLORA AI",
+  "description": "Premium cloud billing and business management.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f7f6fb",
+  "theme_color": "#f7f5ff",
+  "icons": []
+}
