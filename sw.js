@@ -1,4 +1,4 @@
-const CACHE = "billora-shell-v22";
+const CACHE = "billora-shell-v23";
 const CORE = ["./", "./index.html", "./manifest.webmanifest"];
 self.addEventListener("install", event => {
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(CORE)).then(() => self.skipWaiting()));
