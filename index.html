@@ -264,8 +264,8 @@ document.addEventListener('DOMContentLoaded',openSharedInvoiceLink);
  const msg=document.getElementById('gateMessage'),cloudMsg=document.getElementById('cloudMessage'),status=document.getElementById('cloudStatus');
  function say(t){if(msg)msg.textContent=t;if(cloudMsg)cloudMsg.textContent=t}
  function setStatus(t,ok){if(status){status.textContent=t;status.className=ok?'status':'status pending'}}
- function email(){return (document.getElementById('gateEmail')?.value||document.getElementById('cloudEmail')?.value||'').trim()}
- function pass(){return document.getElementById('gatePassword')?.value||document.getElementById('cloudPassword')?.value||''}
+ function email(){const id=document.body.classList.contains('auth-locked')?'gateEmail':'cloudEmail';return (document.getElementById(id)?.value||'').trim()}
+ function pass(){const id=document.body.classList.contains('auth-locked')?'gatePassword':'cloudPassword';return document.getElementById(id)?.value||''}
  function syncFields(){const e=email(),p=pass();['gateEmail','cloudEmail'].forEach(id=>{const x=document.getElementById(id);if(x&&x.value!==e)x.value=e});['gatePassword','cloudPassword'].forEach(id=>{const x=document.getElementById(id);if(x&&x.value!==p)x.value=p})}
  let auth=null,db=null,uid=null,unsubscribe=null,pushing=false;
  const keys=['invoices','products','customers','expenses','purchases','suppliers','quotations','salesReturns','purchaseReturns'];
